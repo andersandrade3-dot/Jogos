@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "@fontsource/press-start-2p";
+@import "@fontsource/vt323";
+
+@layer base {
+  :root {
+    --arcade-bg: #07060f;
+    --arcade-surface: #0f0d1f;
+    --arcade-panel: #15122b;
+    --arcade-border: #2a2452;
+    --neon-green: #39ff14;
+    --neon-blue: #00e5ff;
+    --neon-purple: #b14cff;
+    --neon-red: #ff2e63;
+    --neon-yellow: #ffe600;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--arcade-bg);
+    color: #f4f4ff;
+    font-family: "VT323", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 19px;
+    line-height: 1.35;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    outline-color: var(--neon-blue);
+  }
+}
+
+.font-pixel {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  letter-spacing: 0.03em;
+}
+
+.font-retro {
+  font-family: "VT323", ui-monospace, monospace;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Fundo em grade retrô */
+.arcade-grid-bg {
+  background-color: #07060f;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(177, 76, 255, 0.14), transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(0, 229, 255, 0.12), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(57, 255, 20, 0.08), transparent 45%),
+    linear-gradient(rgba(42, 36, 82, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 36, 82, 0.22) 1px, transparent 1px);
+  background-size: auto, auto, auto, 32px 32px, 32px 32px;
+}
+
+/* Efeitos CRT moderados (scanlines + vinheta sutil) */
+.crt-overlay {
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.18) 0px,
+      rgba(0, 0, 0, 0.18) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.48) 100%);
+}
+
+.crt-frame {
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.8),
+    0 0 0 2px #26204a,
+    0 0 26px rgba(0, 229, 255, 0.14);
+}
+
+/* Bordas e botões estilo pixel art */
+.pixel-card {
+  background: linear-gradient(180deg, rgba(21, 18, 43, 0.94) 0%, rgba(12, 10, 26, 0.98) 100%);
+  border: 2px solid #2d2759;
+  box-shadow: 0 6px 0 #040309, 0 0 22px rgba(177, 76, 255, 0.08);
+}
+
+.pixel-btn {
+  transition: transform 110ms ease, box-shadow 140ms ease, filter 140ms ease;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.85);
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.85);
+}
+
+.neon-text-green {
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.55);
+}
+.neon-text-blue {
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.55);
+}
+.neon-text-purple {
+  text-shadow: 0 0 10px rgba(177, 76, 255, 0.55);
+}
+.neon-text-yellow {
+  text-shadow: 0 0 10px rgba(255, 230, 0, 0.55);
+}
+.neon-text-red {
+  text-shadow: 0 0 10px rgba(255, 46, 99, 0.55);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 220ms ease-out both;
+}
+
+@keyframes blinkSoft {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.45; }
+}
+
+.animate-blink-soft {
+  animation: blinkSoft 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-blink-soft {
+    animation: none;
+  }
+  .pixel-btn {
+    transition: none;
+  }
+}
